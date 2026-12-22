@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리얼픽(RealPick) — 부동산 경매·공매 정보 플랫폼</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-dark: #242827;
+      --bg-closing: #e9e8e7;
+      --bg-panel: #f7f7f7;
+      --bg-tab: #f6f6f6;
+      --bg-map: #e8e8e7;
+      --bg-hero: #d0cece;
+
+      --fill-phone: #242627;
+      --fill-thumb: #d0d0d0;
+      --fill-store: #bdbdbd;
+      --fill-map: #c6c6c6;
+
+      --ink-primary: #242424;
+      --ink-partner: #222222;
+      --ink-table: #333333;
+      --ink-white: #ffffff;
+      --ink-muted: #999999;
+      --ink-footer: #888888;
+      --ink-case: #aaaaaa;
+
+      --line-header: #eeeeee;
+      --line-panel: #e7e7e7;
+      --line-tab: #e5e5e5;
+      --line-tab-div: #e4e4e4;
+      --line-table-head: #e0e0e0;
+      --line-card: #dddddd;
+      --line-case-head: #cccccc;
+      --line-phone-row: #f0f0f0;
+
+      --orange: #ff6731;
+      --orange-hover: #e85522;
+      --orange-highlight: #ff652f;
+      --orange-price: #eb7349;
+      --orange-pill: #f8764b;
+      --orange-ai: #ef764d;
+      --orange-sparkle: #f06435;
+      --orange-dot: #e8774e;
+      --chip-bg: #fff0e8;
+
+      --grade-a: #249b76;
+      --grade-b: #67a3a1;
+      --grade-c: #d4b851;
+      --grade-d: #c98b4a;
+      --grade-e: #c85453;
+
+      --badge-bg: #171919;
+      --badge-border: #444444;
+      --badge-sub: #bbbbbb;
+      --qr-ink: #252525;
+
+      --col-width: 1234px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--col-width);
+      margin: 0 auto;
+    }
+
+    /* Buttons */
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--orange);
+      color: var(--ink-white);
+      font-size: 18px;
+      font-weight: 700;
+      padding: 17px 29px;
+      min-height: 54px;
+      border-radius: 3px;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-orange:hover {
+      background-color: var(--orange-hover);
+    }
+
+    .btn-orange:active {
+      transform: translateY(1px);
+    }
+
+    /* Announcement Bar */
+    .announcement-bar {
+      height: 38px;
+      background-color: var(--bg-dark);
+      color: var(--ink-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .announcement-bar a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: opacity 150ms ease;
+    }
+
+    .announcement-bar a:hover {
+      opacity: 0.7;
+    }
+
+    /* Header */
+    .site-header {
+      height: 78px;
+      background-color: var(--bg-page);
+      border-bottom: 1px solid var(--line-header);
+      padding: 0 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .header-logo svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .header-nav a {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      transition: opacity 150ms ease;
+    }
+
+    .header-nav a:hover {
+      opacity: 0.6;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .header-login {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      transition: opacity 150ms ease;
+    }
+
+    .header-login:hover {
+      opacity: 0.6;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--orange);
+      color: var(--ink-white);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 15px 22px;
+      border-radius: 3px;
+      line-height: 1;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .header-cta:hover {
+      background-color: var(--orange-hover);
+    }
+
+    .header-cta:active {
+      transform: translateY(1px);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      height: 682px;
+      background-color: var(--bg-hero);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.02);
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: grayscale(100%) brightness(1.08) contrast(0.92);
+      opacity: 0.55;
+    }
+
+    .hero.is-loaded .hero-bg {
+      transform: scale(1);
+    }
+
+    /* Subtle studio plinth atmosphere over hero ground */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, rgba(226, 224, 224, 0.85) 0%, rgba(208, 206, 206, 0.45) 55%, rgba(190, 188, 188, 0.3) 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1440px;
+      height: 100%;
+      margin: 0 auto;
+    }
+
+    .hero-copy {
+      position: absolute;
+      left: 123px;
+      top: 120px;
+      max-width: 560px;
+    }
+
+    .hero-headline {
+      font-size: 64px;
+      line-height: 68px;
+      font-weight: 700;
+      letter-spacing: -3px;
+      color: var(--ink-primary);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .hero-line {
+      display: inline-block;
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero.is-loaded .hero-line-1 {
+      transform: translateY(0);
+      transition-delay: 150ms;
+    }
+
+    .hero.is-loaded .hero-line-2 {
+      transform: translateY(0);
+      transition-delay: 240ms;
+    }
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      padding: 0 6px;
+      margin-right: 4px;
+      z-index: 1;
+      color: var(--ink-white);
+    }
+
+    .hero-highlight::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 4px;
+      width: 100%;
+      background-color: var(--orange-highlight);
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1) 760ms;
+    }
+
+    .hero.is-loaded .hero-highlight::before {
+      transform: scaleX(1);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      margin-bottom: 28px;
+      font-size: 18px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      opacity: 0;
+      transition: opacity 300ms ease 400ms;
+    }
+
+    .hero.is-loaded .hero-sub {
+      opacity: 1;
+    }
+
+    .hero-cta-wrap {
+      opacity: 0;
+      transition: opacity 300ms ease 400ms;
+    }
+
+    .hero.is-loaded .hero-cta-wrap {
+      opacity: 1;
+    }
+
+    /* Hero Phone Device */
+    .hero-phone-wrap {
+      position: absolute;
+      right: 170px;
+      top: 135px;
+      transform: translateY(40px) rotate(29deg);
+      opacity: 0;
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1) 250ms, opacity 500ms ease 250ms;
+    }
+
+    .hero.is-loaded .hero-phone-wrap {
+      transform: translateY(0) rotate(29deg);
+      opacity: 1;
+    }
+
+    .phone-frame {
+      width: 310px;
+      height: 650px;
+      aspect-ratio: 310 / 650;
+      background-color: #000000;
+      border-radius: 48px;
+      padding: 9px;
+      box-shadow: 0 25px 35px rgba(0, 0, 0, 0.14);
+      position: relative;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      border-radius: 39px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 106px;
+      height: 24px;
+      background-color: #111111;
+      border-radius: 20px;
+      z-index: 5;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 22px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .phone-status-icons {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .phone-app-header {
+      padding: 8px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .phone-app-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .phone-app-title svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .phone-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px 10px;
+      border-bottom: 1px solid var(--line-phone-row);
+    }
+
+    .phone-chip {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 12px;
+      background-color: #f4f4f4;
+      color: #555555;
+    }
+
+    .phone-chip.active {
+      background-color: var(--ink-primary);
+      color: var(--ink-white);
+    }
+
+    .phone-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 14px;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line-phone-row);
+      align-items: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 350ms ease, transform 350ms ease;
+    }
+
+    .hero.is-loaded .phone-row {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero.is-loaded .phone-row:nth-child(1) { transition-delay: 420ms; }
+    .hero.is-loaded .phone-row:nth-child(2) { transition-delay: 480ms; }
+    .hero.is-loaded .phone-row:nth-child(3) { transition-delay: 540ms; }
+    .hero.is-loaded .phone-row:nth-child(4) { transition-delay: 600ms; }
+    .hero.is-loaded .phone-row:nth-child(5) { transition-delay: 660ms; }
+
+    .phone-thumb {
+      width: 64px;
+      height: 52px;
+      border-radius: 3px;
+      object-fit: cover;
+      background-color: var(--fill-thumb);
+      flex-shrink: 0;
+    }
+
+    .phone-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .phone-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .phone-district {
+      font-size: 9px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    .phone-grade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .phone-grade-sq {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    .phone-addr {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 1px 0 3px;
+    }
+
+    .phone-price-line {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 2px;
+    }
+
+    .phone-discount {
+      background-color: var(--chip-bg);
+      color: var(--orange-dot);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .phone-price {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .phone-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 8.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Partners Section */
+    .partners-section {
+      background-color: var(--bg-page);
+      padding: 40px 0 85px;
+    }
+
+    .partners-label {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    .partners-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--ink-partner);
+    }
+
+    .partner-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--ink-partner);
+      user-select: none;
+    }
+
+    .partner-mark.script {
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .partner-mark.naver {
+      font-size: 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .partner-mark.naver span {
+      font-weight: 400;
+      font-size: 18px;
+      margin-left: 4px;
+    }
+
+    .partner-mark.pair {
+      font-family: monospace, 'Noto Sans KR', sans-serif;
+      font-size: 25px;
+      letter-spacing: -1px;
+    }
+
+    /* Benefits Band */
+    .benefits-band {
+      background-color: var(--bg-dark);
+      padding: 68px 0 72px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 45px;
+      text-align: center;
+    }
+
+    .benefit-title {
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink-white);
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .benefit-copy {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-size: 48px;
+      line-height: 54px;
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: var(--ink-primary);
+      margin-bottom: 40px;
+    }
+
+    .section-heading.white {
+      color: var(--ink-white);
+    }
+
+    /* Search Section */
+    .search-section {
+      background-color: var(--bg-page);
+      padding: 90px 0;
+    }
+
+    .search-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line-panel);
+      border-radius: 4px;
+      padding: 42px;
+    }
+
+    .tab-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background-color: var(--bg-tab);
+      border: 1px solid var(--line-tab);
+      border-radius: 4px;
+      margin-bottom: 42px;
+      overflow: hidden;
+    }
+
+    .tab-indicator {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 25%;
+      background-color: var(--orange);
+      z-index: 1;
+      transform: translateX(0) scaleX(0);
+      transform-origin: left center;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .search-section.is-visible .tab-indicator {
+      transform: translateX(var(--tab-x, 0%)) scaleX(1);
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 2;
+      height: 64px;
+      padding: 21px 12px;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      text-align: center;
+      border-right: 1px solid var(--line-tab-div);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .tab-btn:last-child {
+      border-right: none;
+    }
+
+    .tab-btn:not(.active):hover {
+      background-color: #eeeeee;
+    }
+
+    .tab-btn.active {
+      color: var(--ink-white);
+      font-weight: 700;
+    }
+
+    .search-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .search-field-row {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 18px;
+    }
+
+    .input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-card);
+      border-radius: 3px;
+    }
+
+    .input-box input,
+    .input-box select {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 18px;
+      color: var(--ink-primary);
+      appearance: none;
+    }
+
+    .input-box input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .input-box.has-left-icon select,
+    .input-box.has-left-icon input {
+      padding-left: 46px;
+    }
+
+    .input-box.has-right-icon input,
+    .input-box.has-right-icon select {
+      padding-right: 46px;
+    }
+
+    .field-icon-left,
+    .field-icon-right {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .field-icon-left {
+      left: 16px;
+    }
+
+    .field-icon-right {
+      right: 16px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--bg-page);
+      border-radius: 3px;
+    }
+
+    .auction-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      color: var(--ink-table);
+      text-align: left;
+    }
+
+    .auction-table thead th {
+      padding: 22px 15px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line-table-head);
+      white-space: nowrap;
+    }
+
+    .auction-table tbody tr {
+      height: 61px;
+      border-bottom: 1px solid var(--line-card);
+      transition: background-color 120ms ease, opacity 300ms ease, transform 300ms ease;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .search-section.is-visible .auction-table tbody tr {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .auction-table tbody tr:hover {
+      background-color: #f7f7f7;
+    }
+
+    .auction-table tbody td {
+      padding: 16px 15px;
+      vertical-align: middle;
+    }
+
+    .prop-cell {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .thumb-frame {
+      width: 84px;
+      height: 68px;
+      border-radius: 3px;
+      overflow: hidden;
+      background-color: var(--fill-thumb);
+      flex-shrink: 0;
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 300ms ease, transform 200ms ease;
+    }
+
+    .search-section.is-visible .thumb-frame img {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .auction-table tbody tr:hover .thumb-frame img {
+      transform: scale(1.03);
+    }
+
+    .prop-district {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .prop-address {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink-table);
+    }
+
+    .price-sale {
+      color: var(--orange-price);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .price-est {
+      color: var(--ink-table);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grade-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grade-sq {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .grade-A { color: var(--grade-a); }
+    .grade-A .grade-sq { background-color: var(--grade-a); }
+    .grade-B { color: var(--grade-b); }
+    .grade-B .grade-sq { background-color: var(--grade-b); }
+    .grade-C { color: var(--grade-c); }
+    .grade-C .grade-sq { background-color: var(--grade-c); }
+    .grade-D { color: var(--grade-d); }
+    .grade-D .grade-sq { background-color: var(--grade-d); }
+    .grade-E { color: var(--grade-e); }
+    .grade-E .grade-sq { background-color: var(--grade-e); }
+
+    .search-cta-wrap {
+      margin-top: 42px;
+      text-align: center;
+    }
+
+    /* Discount Section */
+    .discount-section {
+      background-color: var(--bg-page);
+      padding: 90px 0;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line-card);
+      border-radius: 4px;
+      height: 482px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-figure {
+      font-size: 86px;
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+      transition: letter-spacing 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .discount-section.is-visible .stat-figure {
+      letter-spacing: -4px;
+    }
+
+    .discount-section.is-visible .stat-card:nth-child(2) .stat-figure {
+      transition-delay: 120ms;
+    }
+
+    .stat-caption {
+      font-size: 18px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      word-break: keep-all;
+    }
+
+    /* AI Band */
+    .ai-band {
+      background-color: var(--bg-dark);
+      padding: 90px 0;
+      overflow: hidden;
+    }
+
+    .ai-cards-track {
+      display: flex;
+      gap: 28px;
+      width: max-content;
+    }
+
+    .ai-card {
+      position: relative;
+      width: 640px;
+      height: 325px;
+      background-color: var(--bg-panel);
+      border-radius: 4px;
+      padding: 25px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(48px);
+      opacity: 0;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease;
+    }
+
+    .ai-band.is-visible .ai-card {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .ai-band.is-visible .ai-card:nth-child(1) { transition-delay: 0ms; }
+    .ai-band.is-visible .ai-card:nth-child(2) { transition-delay: 90ms; }
+    .ai-band.is-visible .ai-card:nth-child(3) { transition-delay: 180ms; }
+
+    .ai-dot {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--orange-dot);
+    }
+
+    .ai-card-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ai-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 31px;
+      color: var(--ink-case);
+      margin-top: auto;
+    }
+
+    .case-table thead th {
+      text-align: left;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line-case-head);
+      padding-bottom: 6px;
+    }
+
+    .case-table tbody td {
+      border-bottom: 1px solid var(--line-card);
+      padding: 6px 0;
+    }
+
+    .ai-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      margin-top: auto;
+    }
+
+    .ai-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line-card);
+      font-size: 15px;
+      color: var(--ink-table);
+    }
+
+    .ai-list li:first-child {
+      color: var(--orange-ai);
+      font-weight: 500;
+    }
+
+    .ai-list li svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .ai-doc-box {
+      margin-top: auto;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-card);
+      border-radius: 4px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-doc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      background-color: var(--bg-dark);
+      color: var(--ink-white);
+      border-radius: 3px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Search Tools Section */
+    .tools-section {
+      background-color: var(--bg-page);
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .tools-section .section-heading {
+      margin-bottom: 48px;
+    }
+
+    .map-panel {
+      width: 100%;
+      height: 615px;
+      background-color: var(--bg-map);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 44px;
+      position: relative;
+    }
+
+    .map-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background-color: var(--fill-map);
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms ease;
+    }
+
+    .tools-section.is-visible .map-panel img {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .map-panel:hover img {
+      transform: scale(1.02);
+    }
+
+    .tool-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      text-align: left;
+    }
+
+    .tool-card {
+      position: relative;
+      border: 1px solid var(--line-card);
+      border-radius: 4px;
+      height: 425px;
+      background-color: var(--bg-page);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .tool-card-content {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      z-index: 2;
+    }
+
+    .tool-card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .tool-card-copy {
+      font-size: 17px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      word-break: keep-all;
+      max-width: 240px;
+    }
+
+    .tool-card.map-card .tool-card-copy {
+      max-width: 380px;
+    }
+
+    .tool-card-media {
+      width: 343px;
+      height: 100%;
+      flex-shrink: 0;
+      overflow: hidden;
+      background-color: var(--fill-store);
+    }
+
+    .tool-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 250ms ease;
+    }
+
+    .tool-card:hover .tool-card-media img {
+      transform: scale(1.02);
+    }
+
+    .tool-address-badge {
+      position: absolute;
+      top: 35px;
+      right: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      opacity: 0;
+      transition: opacity 400ms ease 800ms;
+    }
+
+    .tools-section.is-visible .tool-address-badge {
+      opacity: 1;
+    }
+
+    .badge-666 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--orange);
+      color: var(--ink-white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      line-height: 1;
+    }
+
+    /* Closing Band */
+    .closing-band {
+      background-color: var(--bg-closing);
+      min-height: 664px;
+      padding: 95px 24px 80px;
+      text-align: center;
+    }
+
+    .closing-band .section-heading {
+      margin-bottom: 42px;
+    }
+
+    .store-badges {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: 5px;
+      padding: 13px 20px;
+      min-height: 51px;
+      color: var(--ink-white);
+      text-align: left;
+      transition: opacity 150ms ease;
+    }
+
+    .store-badge:hover {
+      opacity: 0.88;
+    }
+
+    .store-badge-sub {
+      display: block;
+      font-size: 10px;
+      line-height: 1.1;
+      color: var(--badge-sub);
+    }
+
+    .store-badge-main {
+      display: block;
+      font-size: 20px;
+      line-height: 1.15;
+      font-weight: 600;
+      color: var(--ink-white);
+    }
+
+    .qr-row {
+      margin-top: 105px;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .qr-card {
+      width: 140px;
+      height: 140px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-card);
+      border-radius: 4px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-copy {
+      text-align: left;
+      font-size: 18px;
+      line-height: 24px;
+      color: var(--ink-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-dark);
+      padding: 95px 0 80px;
+      color: var(--ink-footer);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .footer-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-white);
+      margin-bottom: 24px;
+    }
+
+    .footer-logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 18px;
+      color: var(--ink-footer);
+      transition: color 150ms ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-white);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: var(--ink-white);
+    }
+
+    .footer-socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 150ms ease;
+    }
+
+    .footer-socials a:hover {
+      opacity: 0.7;
+    }
+
+    .footer-socials svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .footer-meta {
+      margin-top: 95px;
+      display: flex;
+      align-items: flex-end;
+      gap: 45px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--ink-footer);
+    }
+
+    .footer-privacy {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--ink-footer);
+    }
+
+    .footer-legal {
+      margin-top: 35px;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--ink-muted);
+    }
+
+    .footer-legal ul {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1320px) {
+      .container {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+
+      .hero-copy {
+        left: 60px;
+      }
+
+      .hero-phone-wrap {
+        right: 90px;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .hero-phone-wrap {
+        right: 40px;
+      }
+
+      .tool-card-media {
+        width: 240px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .br-desktop {
+        display: none;
+      }
+
+      .site-header {
+        padding: 0 20px;
+      }
+
+      .header-logo {
+        font-size: 20px;
+      }
+
+      .header-logo svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .header-nav,
+      .header-login {
+        display: none;
+      }
+
+      .header-cta {
+        font-size: 12px;
+        padding: 10px 14px;
+      }
+
+      .hero {
+        height: 820px;
+      }
+
+      .hero-copy {
+        left: 25px;
+        right: 25px;
+        top: 64px;
+      }
+
+      .hero-headline {
+        font-size: 43px;
+        line-height: 49px;
+        letter-spacing: -2px;
+      }
+
+      .hero-phone-wrap {
+        top: 360px;
+        right: 65px;
+      }
+
+      .phone-frame {
+        width: 235px;
+        height: 485px;
+        border-radius: 36px;
+        padding: 7px;
+      }
+
+      .phone-screen {
+        border-radius: 29px;
+      }
+
+      .partners-strip {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px 32px;
+      }
+
+      .benefits-band,
+      .search-section,
+      .discount-section,
+      .ai-band,
+      .tools-section {
+        padding: 60px 0;
+      }
+
+      .section-heading {
+        font-size: 32px;
+        line-height: 40px;
+        letter-spacing: -1.5px;
+        margin-bottom: 28px;
+      }
+
+      .benefits-grid,
+      .stat-grid,
+      .tool-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .search-panel {
+        padding: 20px;
+      }
+
+      .tab-btn {
+        font-size: 14px;
+        height: 52px;
+        padding: 12px 6px;
+      }
+
+      .search-field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .auction-table {
+        min-width: 750px;
+      }
+
+      .stat-card {
+        height: 320px;
+        padding: 28px;
+      }
+
+      .stat-figure {
+        font-size: 56px;
+      }
+
+      .ai-cards-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 8px;
+      }
+
+      .ai-card {
+        width: 88vw;
+        height: auto;
+        min-height: 300px;
+      }
+
+      .map-panel {
+        height: 360px;
+      }
+
+      .tool-card {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .tool-card-media {
+        width: 100%;
+        height: 220px;
+      }
+
+      .tool-address-badge {
+        position: static;
+        margin-bottom: 14px;
+      }
+
+      .closing-band {
+        padding: 64px 24px;
+        min-height: auto;
+      }
+
+      .store-badges {
+        flex-direction: column;
+      }
+
+      .qr-row {
+        margin-top: 56px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .qr-copy {
+        text-align: center;
+      }
+
+      .footer-top,
+      .footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+      .footer-meta {
+        margin-top: 48px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .hero-bg,
+      .hero-line,
+      .hero-highlight::before,
+      .hero-sub,
+      .hero-cta-wrap,
+      .hero-phone-wrap,
+      .phone-row,
+      .tab-indicator,
+      .auction-table tbody tr,
+      .thumb-frame img,
+      .ai-card,
+      .map-panel img,
+      .tool-address-badge {
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+
+      .hero-phone-wrap {
+        transform: rotate(29deg) !important;
+      }
+
+      .stat-figure {
+        letter-spacing: -4px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>리얼픽이 (주)유니온원으로 브랜드 전환되었습니다.</span>
+    <a href="#footer">자세히 보기</a>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="header-logo" aria-label="리얼픽 홈">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2L2 12.2V26H26V12.2L14 2ZM14 10.5L8.8 14.5L10.8 20.8H17.2L19.2 14.5L14 10.5Z" fill="#242424"/>
+      </svg>
+      <span>리얼픽</span>
+    </a>
+
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#search-section">법원경매</a>
+      <a href="#search-section">온비드 공매</a>
+      <a href="#discount-section">예상낙찰가</a>
+      <a href="#tools-section">스토어</a>
+      <a href="#ai-section">블로그</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#closing-section" class="header-login">로그인</a>
+      <a href="#search-section" class="header-cta">무료로 시작하기</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <img
+        class="hero-bg"
+        src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/0.jpg"
+        alt="밝은 회색 스튜디오 배경과 단차 받침대"
+        data-img="0"
+      >
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">경매·공매</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-2"><span class="hero-highlight">지금</span> 가능해요</span></span>
+          </h1>
+          <p class="hero-sub">
+            원하시는 부동산을<br>
+            쉽고 빠르게 찾으세요.
+          </p>
+          <div class="hero-cta-wrap">
+            <a href="#search-section" class="btn-orange">무료로 시작하기</a>
+          </div>
+        </div>
+
+        <!-- Coded iPhone showing live auction list -->
+        <div class="hero-phone-wrap" aria-label="리얼픽 모바일 앱 법원경매 물건 목록 화면">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-status">
+                <span>9:41</span>
+                <div class="phone-status-icons" aria-hidden="true">
+                  <svg width="14" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/>
+                  </svg>
+                  <svg width="16" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="phone-app-header">
+                <div class="phone-app-title">
+                  <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2L2 12.2V26H26V12.2L14 2ZM14 10.5L8.8 14.5L10.8 20.8H17.2L19.2 14.5L14 10.5Z" fill="#242424"/>
+                  </svg>
+                  <span>법원경매 물건</span>
+                </div>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#242424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="#fff"/><circle cx="15" cy="12" r="2" fill="#fff"/><circle cx="11" cy="18" r="2" fill="#fff"/>
+                </svg>
+              </div>
+
+              <div class="phone-chips">
+                <span class="phone-chip active">전체</span>
+                <span class="phone-chip">낙찰가 예상</span>
+                <span class="phone-chip">등급</span>
+              </div>
+
+              <div class="phone-list">
+                <div class="phone-row">
+                  <img class="phone-thumb" src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/3.jpg" alt="인천 부평동 아파트 건물" data-img="1">
+                  <div class="phone-row-info">
+                    <div class="phone-row-top">
+                      <span class="phone-district">인천광역시</span>
+                      <span class="phone-grade-badge grade-E"><span class="phone-grade-sq" style="background:var(--grade-e)"></span>E</span>
+                    </div>
+                    <div class="phone-addr">부평구 부평동 786 제이알타워 406호</div>
+                    <div class="phone-price-line">
+                      <span class="phone-discount">-43%</span>
+                      <span class="phone-price">40,400,000</span>
+                    </div>
+                    <div class="phone-meta">
+                      <span>매각기일 2023.09.06</span>
+                      <span>예상낙찰가 65,000,000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-row">
+                  <img class="phone-thumb" src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/4.jpg" alt="광주 송정동 상가 건물" data-img="1">
+                  <div class="phone-row-info">
+                    <div class="phone-row-top">
+                      <span class="phone-district">광주광역시</span>
+                      <span class="phone-grade-badge grade-C"><span class="phone-grade-sq" style="background:var(--grade-c)"></span>C</span>
+                    </div>
+                    <div class="phone-addr">광산구 송정동 476-11 외 1필지</div>
+                    <div class="phone-price-line">
+                      <span class="phone-discount">-21%</span>
+                      <span class="phone-price">165,000,000</span>
+                    </div>
+                    <div class="phone-meta">
+                      <span>매각기일 2023.09.06</span>
+                      <span>예상낙찰가 190,000,000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-row">
+                  <img class="phone-thumb" src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/5.jpg" alt="대전 대덕구 다세대 건물" data-img="1">
+                  <div class="phone-row-info">
+                    <div class="phone-row-top">
+                      <span class="phone-district">대전광역시</span>
+                      <span class="phone-grade-badge grade-D"><span class="phone-grade-sq" style="background:var(--grade-d)"></span>D</span>
+                    </div>
+                    <div class="phone-addr">대덕구 대전동 623-12 외 1필지</div>
+                    <div class="phone-price-line">
+                      <span class="phone-discount">-34%</span>
+                      <span class="phone-price">160,000,000</span>
+                    </div>
+                    <div class="phone-meta">
+                      <span>매각기일 2023.09.07</span>
+                      <span>예상낙찰가 210,000,000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-row">
+                  <img class="phone-thumb" src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/6.jpg" alt="대구 북구 단독주택" data-img="1">
+                  <div class="phone-row-info">
+                    <div class="phone-row-top">
+                      <span class="phone-district">대구광역시</span>
+                      <span class="phone-grade-badge grade-D"><span class="phone-grade-sq" style="background:var(--grade-d)"></span>D</span>
+                    </div>
+                    <div class="phone-addr">북구 국우동 630-10 외 2필지</div>
+                    <div class="phone-price-line">
+                      <span class="phone-discount">-30%</span>
+                      <span class="phone-price">140,000,000</span>
+                    </div>
+                    <div class="phone-meta">
+                      <span>매각기일 2023.09.07</span>
+                      <span>예상낙찰가 200,000,000</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-row">
+                  <img class="phone-thumb" src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/7.jpg" alt="부산 광안동 빌라 건물" data-img="1">
+                  <div class="phone-row-info">
+                    <div class="phone-row-top">
+                      <span class="phone-district">부산광역시</span>
+                      <span class="phone-grade-badge grade-B"><span class="phone-grade-sq" style="background:var(--grade-b)"></span>B</span>
+                    </div>
+                    <div class="phone-addr">수영구 광안동 4340-13 외 1필지</div>
+                    <div class="phone-price-line">
+                      <span class="phone-discount">-15%</span>
+                      <span class="phone-price">320,000,000</span>
+                    </div>
+                    <div class="phone-meta">
+                      <span>매각기일 2023.09.08</span>
+                      <span>예상낙찰가 350,000,000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partners Strip -->
+    <section class="partners-section">
+      <div class="container">
+        <p class="partners-label">국내 대표 부동산 서비스들이 함께합니다.</p>
+        <div class="partners-strip" aria-label="파트너사 로고">
+          <div class="partner-mark script">nast green</div>
+          <div class="partner-mark naver">NAVER Z <span>smart bridge</span></div>
+          <div class="partner-mark pair">_the_pair</div>
+          <div class="partner-mark">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+              <line x1="12" y1="22" x2="12" y2="12"/>
+              <line x1="21" y1="7" x2="12" y2="12"/>
+              <line x1="3" y1="7" x2="12" y2="12"/>
+            </svg>
+            <span>Eonic</span>
+          </div>
+          <div class="partner-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+            </svg>
+            <span style="text-transform:lowercase; font-weight:700;">fnc</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Band -->
+    <section class="benefits-band">
+      <div class="container">
+        <div class="benefits-grid">
+          <div>
+            <h2 class="benefit-title">한눈에 보는 부동산 정보</h2>
+            <p class="benefit-copy">전국 부동산 매물, 권리관계, 등기사항을 한눈에 확인하세요.</p>
+          </div>
+          <div>
+            <h2 class="benefit-title">맞춤 부동산 추천</h2>
+            <p class="benefit-copy">찾고자하는 부동산 조건을 설정하면 나에게 맞는 부동산을 추천해드려요.</p>
+          </div>
+          <div>
+            <h2 class="benefit-title">부동산 경매·공매 예상가</h2>
+            <p class="benefit-copy">AI 알고리즘이 분석한 낙찰가가져요. 입찰 전략을 세워보세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Panel Section -->
+    <section class="search-section" id="search-section">
+      <div class="container">
+        <h2 class="section-heading">부동산 경매·공매, 지금 검색해보세요.</h2>
+
+        <div class="search-panel">
+          <div class="tab-strip" role="tablist" aria-label="검색 카테고리">
+            <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab-index="0">법원경매</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab-index="1">온비드공매</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab-index="2">예상낙찰가</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab-index="3">등급검색</button>
+          </div>
+
+          <div class="search-fields">
+            <div class="input-box has-right-icon">
+              <input type="text" id="search-keyword" placeholder="물건명, 주소 검색" aria-label="물건명, 주소 검색">
+              <span class="field-icon-right" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                </svg>
+              </span>
+            </div>
+
+            <div class="search-field-row">
+              <div class="input-box has-left-icon has-right-icon">
+                <span class="field-icon-left" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>
+                  </svg>
+                </span>
+                <select id="search-region" aria-label="지역 선택">
+                  <option value="">지역</option>
+                  <option value="인천광역시">인천광역시</option>
+                  <option value="광주광역시">광주광역시</option>
+                  <option value="대전광역시">대전광역시</option>
+                  <option value="대구광역시">대구광역시</option>
+                  <option value="부산광역시">부산광역시</option>
+                  <option value="세종특별자치시">세종특별자치시</option>
+                  <option value="경기도">경기도</option>
+                  <option value="강원특별자치도">강원특별자치도</option>
+                  <option value="충청북도">충청북도</option>
+                  <option value="전라북도">전라북도</option>
+                  <option value="경상남도">경상남도</option>
+                  <option value="경상북도">경상북도</option>
+                </select>
+                <span class="field-icon-right" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="input-box">
+                <input type="text" id="search-case" placeholder="사건번호" aria-label="사건번호 검색">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="auction-table">
+              <thead>
+                <tr>
+                  <th>물건</th>
+                  <th>매각가격</th>
+                  <th>예상낙찰가</th>
+                  <th>등급</th>
+                </tr>
+              </thead>
+              <tbody id="auction-tbody">
+                <tr data-region="인천광역시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/8.jpg" alt="인천 부평구 부평동 786 제이알타워 406호" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">인천광역시</div>
+                        <div class="prop-address">부평구 부평동 786 제이알타워 406호</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">40,400,000</td>
+                  <td class="price-est">65,000,000</td>
+                  <td><span class="grade-cell grade-E"><span class="grade-sq"></span>E</span></td>
+                </tr>
+                <tr data-region="광주광역시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/9.jpg" alt="광주 광산구 송정동 476-11 외 1필지" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">광주광역시</div>
+                        <div class="prop-address">광산구 송정동 476-11 외 1필지</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">165,000,000</td>
+                  <td class="price-est">190,000,000</td>
+                  <td><span class="grade-cell grade-C"><span class="grade-sq"></span>C</span></td>
+                </tr>
+                <tr data-region="대전광역시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/10.jpg" alt="대전 대덕구 대전동 623-12 외 1필지" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">대전광역시</div>
+                        <div class="prop-address">대덕구 대전동 623-12 외 1필지</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">160,000,000</td>
+                  <td class="price-est">210,000,000</td>
+                  <td><span class="grade-cell grade-D"><span class="grade-sq"></span>D</span></td>
+                </tr>
+                <tr data-region="대구광역시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/11.jpg" alt="대구 북구 국우동 630-10 외 2필지" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">대구광역시</div>
+                        <div class="prop-address">북구 국우동 630-10 외 2필지</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">140,000,000</td>
+                  <td class="price-est">200,000,000</td>
+                  <td><span class="grade-cell grade-D"><span class="grade-sq"></span>D</span></td>
+                </tr>
+                <tr data-region="부산광역시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/12.jpg" alt="부산 수영구 광안동 4340-13 외 1필지" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">부산광역시</div>
+                        <div class="prop-address">수영구 광안동 4340-13 외 1필지</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">320,000,000</td>
+                  <td class="price-est">350,000,000</td>
+                  <td><span class="grade-cell grade-B"><span class="grade-sq"></span>B</span></td>
+                </tr>
+                <tr data-region="세종특별자치시">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/13.jpg" alt="세종 대평동 156-20 제이디하우스 201호" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">세종특별자치시</div>
+                        <div class="prop-address">대평동 156-20 제이디하우스 201호</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">116,000,000</td>
+                  <td class="price-est">125,000,000</td>
+                  <td><span class="grade-cell grade-A"><span class="grade-sq"></span>A</span></td>
+                </tr>
+                <tr data-region="경기도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/14.jpg" alt="경기도 광주시 초월읍 각남리 513-22" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">경기도</div>
+                        <div class="prop-address">광주시 초월읍 각남리 513-22</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">67,000,000</td>
+                  <td class="price-est">90,000,000</td>
+                  <td><span class="grade-cell grade-C"><span class="grade-sq"></span>C</span></td>
+                </tr>
+                <tr data-region="강원특별자치도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/15.jpg" alt="강원특별자치도 홍천읍 홍천리 645-10" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">강원특별자치도</div>
+                        <div class="prop-address">홍천읍 홍천리 645-10</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">58,000,000</td>
+                  <td class="price-est">70,000,000</td>
+                  <td><span class="grade-cell grade-B"><span class="grade-sq"></span>B</span></td>
+                </tr>
+                <tr data-region="충청북도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/16.jpg" alt="충청북도 진천읍 이월리 250-1" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">충청북도</div>
+                        <div class="prop-address">진천읍 이월리 250-1</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">103,000,000</td>
+                  <td class="price-est">110,000,000</td>
+                  <td><span class="grade-cell grade-A"><span class="grade-sq"></span>A</span></td>
+                </tr>
+                <tr data-region="전라북도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/17.jpg" alt="전라북도 금암동 772-12" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">전라북도</div>
+                        <div class="prop-address">금암동 772-12</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">45,000,000</td>
+                  <td class="price-est">60,000,000</td>
+                  <td><span class="grade-cell grade-D"><span class="grade-sq"></span>D</span></td>
+                </tr>
+                <tr data-region="경상남도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/18.jpg" alt="경상남도 증도동 327-6" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">경상남도</div>
+                        <div class="prop-address">증도동 327-6</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">61,000,000</td>
+                  <td class="price-est">80,000,000</td>
+                  <td><span class="grade-cell grade-C"><span class="grade-sq"></span>C</span></td>
+                </tr>
+                <tr data-region="경상북도">
+                  <td>
+                    <div class="prop-cell">
+                      <div class="thumb-frame"><img src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/19.jpg" alt="경상북도 용강동 282-1" data-img="1"></div>
+                      <div>
+                        <div class="prop-district">경상북도</div>
+                        <div class="prop-address">용강동 282-1</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="price-sale">52,000,000</td>
+                  <td class="price-est">70,000,000</td>
+                  <td><span class="grade-cell grade-D"><span class="grade-sq"></span>D</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="search-cta-wrap">
+            <button type="button" class="btn-orange" id="search-submit-btn">법원경매 검색</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discount Stat Section -->
+    <section class="discount-section" id="discount-section">
+      <div class="container">
+        <h2 class="section-heading">
+          경매·공매, 시세보다<br class="br-desktop">
+          더 저렴하게 취득하세요.
+        </h2>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-figure">2만 8천건</div>
+            <p class="stat-caption">법원 경매 물건 (공고 물건 + 공고 전 예정 물건)</p>
+          </div>
+          <div class="stat-card">
+            <div class="stat-figure">28%</div>
+            <p class="stat-caption">평균시세 대비 부동산 경매·공매 물건<br>평균 할인율</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Band -->
+    <section class="ai-band" id="ai-section">
+      <div class="container">
+        <h2 class="section-heading white">
+          리얼픽의 AI<br class="br-desktop">
+          부동산 매물을 분석해요.
+        </h2>
+
+        <div class="ai-cards-scroll">
+          <div class="ai-cards-track">
+            <!-- Card 1 -->
+            <article class="ai-card">
+              <span class="ai-dot" aria-hidden="true"></span>
+              <span class="ai-card-label">소송 이력 조회</span>
+              <h3 class="ai-card-title">소송 이력을 한눈에 확인하세요.</h3>
+              <table class="case-table">
+                <thead>
+                  <tr>
+                    <th>호수</th>
+                    <th>당사자</th>
+                    <th>사건유형</th>
+                    <th>접수일</th>
+                    <th>관할</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>102/102</td>
+                    <td>김OO</td>
+                    <td>채권자경매</td>
+                    <td>2023.01.01</td>
+                    <td>진천군</td>
+                  </tr>
+                  <tr>
+                    <td>103/103</td>
+                    <td>이OO</td>
+                    <td>임의경매</td>
+                    <td>2023.02.01</td>
+                    <td>진천군</td>
+                  </tr>
+                  <tr>
+                    <td>104/104</td>
+                    <td>박OO</td>
+                    <td>유치권신고</td>
+                    <td>2023.03.01</td>
+                    <td>진천군</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="ai-card">
+              <span class="ai-dot" aria-hidden="true"></span>
+              <span class="ai-card-label">AI 분석 리포트</span>
+              <h3 class="ai-card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#f06435" aria-hidden="true">
+                  <path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z"/>
+                </svg>
+                <span>AI 의견</span>
+              </h3>
+              <ul class="ai-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>
+                  </svg>
+                  <span>장점 1 : 고속도로 IC 인접, 물류 접근성 우수</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.3 3.9L1.8 18.5A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span>위험 요소 1 : 근저당 설정, 유치권 신고 존재</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+                  </svg>
+                  <span>입찰 전 확인할 사항 1 : 대지권 비율, 용적률 확인</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Card 3 (bleeding off right edge) -->
+            <article class="ai-card">
+              <span class="ai-dot" aria-hidden="true"></span>
+              <span class="ai-card-label">법원 공식 문서</span>
+              <h3 class="ai-card-title">매각물건명세서</h3>
+              <div class="ai-doc-box">
+                <div>
+                  <div style="font-size:15px; font-weight:600; color:var(--ink-primary); margin-bottom:4px;">2023타경 10482 매각물건명세서.pdf</div>
+                  <div style="font-size:13px; color:var(--ink-muted);">최신 법원 공고 기준 · 원문 확인</div>
+                </div>
+                <span class="ai-doc-btn">다운로드</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Tools Section -->
+    <section class="tools-section" id="tools-section">
+      <div class="container">
+        <h2 class="section-heading">
+          다양한 검색 도구로<br class="br-desktop">
+          부동산을 찾아보세요.
+        </h2>
+
+        <div class="map-panel">
+          <img
+            src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/1.jpg"
+            alt="illustration: 저채도 한국 도로 지도 위에 주황색 경매 물건 핀과 가격 태그가 표시된 경매·공매 지도"
+            data-img="3"
+          >
+        </div>
+
+        <div class="tool-cards-grid">
+          <article class="tool-card">
+            <div class="tool-card-content">
+              <div>
+                <h3 class="tool-card-title">스토어핏</h3>
+                <p class="tool-card-copy">오프라인 스토어에 맞춰 최적의 부동산을 추천해드려요.</p>
+              </div>
+              <div>
+                <a href="#closing-section" class="btn-orange">스토어핏</a>
+              </div>
+            </div>
+            <div class="tool-card-media">
+              <img
+                src="https://images.tryjuice.ai/assets/gen_Yex1PyVQ21yPKFW6Ou7sk_h-/2.jpg"
+                alt="차분한 무채색 톤의 상업 공간 인테리어와 카운터, 라운지 체어"
+                data-img="2"
+              >
+            </div>
+          </article>
+
+          <article class="tool-card map-card">
+            <div class="tool-card-content">
+              <div>
+                <div class="tool-address-badge">
+                  <span>대구광역시 북구 관문동 467-14</span>
+                  <span class="badge-666">666</span>
+                </div>
+                <h3 class="tool-card-title">경매·공매 지도</h3>
+                <p class="tool-card-copy">지도에서 주변 부동산 경매·공매 물건을 확인하고, 클릭 한 번으로 부동산 매물 정보도 확인하세요.</p>
+              </div>
+              <div>
+                <a href="#search-section" class="btn-orange">지도에서 찾기</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Band -->
+    <section class="closing-band" id="closing-section">
+      <div class="container">
+        <h2 class="section-heading">
+          지금, 부동산 경매·공매<br class="br-desktop">
+          물건 검색을 시작해보세요.
+        </h2>
+
+        <div>
+          <a href="#search-section" class="btn-orange">무료 검색</a>
+        </div>
+
+        <div class="store-badges">
+          <a href="#" class="store-badge" aria-label="App Store에서 다운로드">
+            <svg width="22" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.68-.82 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.47-.62.72-1.17 1.89-1.02 3.01 1.1.08 2.2-.54 2.88-1.36"/>
+            </svg>
+            <div>
+              <span class="store-badge-sub">Download on the</span>
+              <span class="store-badge-main">App Store</span>
+            </div>
+          </a>
+
+          <a href="#" class="store-badge" aria-label="Google Play에서 다운로드">
+            <svg width="22" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 2.5L13.5 12L3 21.5V2.5Z" fill="#4285F4"/>
+              <path d="M13.5 12L17.5 8L5.5 1.8L13.5 12Z" fill="#34A853"/>
+              <path d="M13.5 12L5.5 22.2L17.5 16L13.5 12Z" fill="#EA4335"/>
+              <path d="M17.5 8L21.5 10.3C22.4 10.8 22.4 13.2 21.5 13.7L17.5 16L13.5 12L17.5 8Z" fill="#FBBC05"/>
+            </svg>
+            <div>
+              <span class="store-badge-sub">GET IT ON</span>
+              <span class="store-badge-main">Google Play</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="qr-row">
+          <div class="qr-card" aria-label="리얼픽 앱 다운로드 QR 코드">
+            <svg width="118" height="118" viewBox="0 0 29 29" fill="#252525" aria-hidden="true">
+              <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z"/>
+              <path d="M22 0h7v7h-7zM23 1v5h5V1zM24 2h3v3h-3z"/>
+              <path d="M0 22h7v7H0zM1 23v5h5v-5zM2 24h3v3H2z"/>
+              <rect x="9" y="1" width="2" height="2"/><rect x="13" y="1" width="2" height="4"/><rect x="17" y="1" width="3" height="2"/>
+              <rect x="9" y="5" width="3" height="2"/><rect x="15" y="5" width="2" height="3"/><rect x="19" y="5" width="2" height="2"/>
+              <rect x="1" y="9" width="3" height="2"/><rect x="6" y="9" width="2" height="3"/><rect x="10" y="9" width="4" height="2"/><rect x="16" y="9" width="2" height="4"/><rect x="20" y="9" width="3" height="2"/><rect x="25" y="9" width="3" height="2"/>
+              <rect x="2" y="13" width="2" height="3"/><rect x="6" y="14" width="3" height="2"/><rect x="11" y="13" width="3" height="3"/><rect x="19" y="13" width="2" height="3"/><rect x="23" y="13" width="4" height="2"/>
+              <rect x="1" y="18" width="4" height="2"/><rect x="8" y="18" width="2" height="2"/><rect x="13" y="18" width="3" height="2"/><rect x="18" y="18" width="4" height="2"/><rect x="24" y="17" width="3" height="3"/>
+              <rect x="9" y="22" width="3" height="2"/><rect x="14" y="22" width="2" height="4"/><rect x="18" y="22" width="3" height="2"/><rect x="23" y="22" width="2" height="3"/><rect x="27" y="22" width="2" height="2"/>
+              <rect x="9" y="26" width="4" height="3"/><rect x="17" y="26" width="3" height="3"/><rect x="22" y="27" width="3" height="2"/><rect x="27" y="26" width="2" height="3"/>
+            </svg>
+          </div>
+          <p class="qr-copy">
+            앱을 다운로드 하고<br>
+            리얼픽을 보다 편리하게<br>
+            사용해 보세요.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#" class="footer-logo" aria-label="리얼픽 홈">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M14 2L2 12.2V26H26V12.2L14 2ZM14 10.5L8.8 14.5L10.8 20.8H17.2L19.2 14.5L14 10.5Z" fill="#ffffff"/>
+            </svg>
+            <span>리얼픽</span>
+          </a>
+          <div class="footer-links">
+            <a href="#search-section">법원경매</a>
+            <a href="#search-section">온비드 공매</a>
+            <a href="#discount-section">예상낙찰가</a>
+            <a href="#ai-section">블로그</a>
+            <a href="#tools-section">스토어</a>
+          </div>
+        </div>
+
+        <div class="footer-socials" aria-label="소셜 링크">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="전화 문의">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <div>
+          Copyright © 2023 UnionWon Inc. All Rights Reserved.<br>
+          주식회사 유니온원 | 대표이사 : 이영준 | 사업자등록번호 : 642-03-00702 | 소프트웨어사업자 : 서울아06139호
+        </div>
+        <a href="#" class="footer-privacy">개인정보처리방침</a>
+      </div>
+
+      <div class="footer-legal">
+        <p>본 서비스가 제공 중인 부동산 정보는 (사)한국공인중개사협회, 온비드, 법원전자법경매정보시스템, 국토교통부에서 제공하는 정보이며,</p>
+        <ul>
+          <li>상기 서비스에서 제공된 정보의 저작권은 각 정보 출처에 있습니다.</li>
+          <li>본 서비스가 제공한 내용이 각 정보 출처와 상이할 경우 각 정보 출처에서 제공하는 정보가 우선합니다.</li>
+          <li>본 서비스가 제공한 정보를 이용함으로써 발생하는 모든 결과에 대해 (주)유니온원은 책임을 지지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Hero entrance on load
+      const hero = document.getElementById('hero');
+      if (hero) {
+        requestAnimationFrame(() => {
+          hero.classList.add('is-loaded');
+        });
+      }
+
+      // Stagger auction table rows & thumbnails
+      const rows = document.querySelectorAll('#auction-tbody tr');
+      rows.forEach((row, idx) => {
+        const delay = 180 + idx * 35;
+        row.style.transitionDelay = delay + 'ms';
+        const img = row.querySelector('.thumb-frame img');
+        if (img) {
+          img.style.transitionDelay = (delay + 80) + 'ms';
+        }
+      });
+
+      // Scroll reveal observer
+      const revealTargets = document.querySelectorAll('#search-section, #discount-section, #ai-section, #tools-section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach((el) => io.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Interactive search tabs
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabIndicator = document.getElementById('tab-indicator');
+      const submitBtn = document.getElementById('search-submit-btn');
+      const tabLabels = ['법원경매 검색', '온비드공매 검색', '예상낙찰가 검색', '등급별 물건 검색'];
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-tab-index')) || 0;
+          tabBtns.forEach((b) => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          if (tabIndicator) {
+            tabIndicator.style.setProperty('--tab-x', (idx * 100) + '%');
+          }
+          if (submitBtn && tabLabels[idx]) {
+            submitBtn.textContent = tabLabels[idx];
+          }
+        });
+      });
+
+      // Live filtering on search inputs
+      const keywordInput = document.getElementById('search-keyword');
+      const regionSelect = document.getElementById('search-region');
+      const caseInput = document.getElementById('search-case');
+
+      function filterTable() {
+        const kw = (keywordInput ? keywordInput.value : '').trim().toLowerCase();
+        const region = regionSelect ? regionSelect.value : '';
+        const caseNo = (caseInput ? caseInput.value : '').trim().toLowerCase();
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const rowRegion = row.getAttribute('data-region') || '';
+          const matchKw = !kw || text.includes(kw);
+          const matchRegion = !region || rowRegion === region;
+          const matchCase = !caseNo || text.includes(caseNo);
+          row.style.display = (matchKw && matchRegion && matchCase) ? '' : 'none';
+        });
+      }
+
+      if (keywordInput) keywordInput.addEventListener('input', filterTable);
+      if (regionSelect) regionSelect.addEventListener('change', filterTable);
+      if (caseInput) caseInput.addEventListener('input', filterTable);
+      if (submitBtn) submitBtn.addEventListener('click', filterTable);
+    })();
+  </script>
+</body>
+</html>
